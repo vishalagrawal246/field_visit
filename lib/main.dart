@@ -1,4 +1,5 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'visits.dart';
@@ -351,14 +352,18 @@ class _VisitCard extends StatelessWidget {
                         color: color,
                       ),
                       const SizedBox(width: 5),
-                      Text(
-                        visit.isSynced
-                            ? 'Synced'
-                            : 'Saved on phone · Waiting to sync',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: color,
-                          fontWeight: FontWeight.w600,
+                      Flexible(
+                        child: Text(
+                          visit.isSynced
+                              ? 'Synced'
+                              : 'Saved on phone · Waiting to sync',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: color,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                       if (!visit.isSynced) ...[
