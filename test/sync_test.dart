@@ -1,5 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:field_visits/visits.dart';
+
+import 'package:field_visits/data/visit_store.dart';
+import 'package:field_visits/models/visit.dart';
+import 'package:field_visits/repositories/visit_repository.dart';
+import 'package:field_visits/services/sync_endpoint.dart';
+import 'package:field_visits/services/sync_exception.dart';
+import 'package:field_visits/utils/is_today.dart';
 
 class MemoryVisitStore implements VisitStore {
   List<Visit> visits = [];

@@ -34,6 +34,15 @@ flutter run
 
 Choose an emulator or connected device if Flutter asks. The app opens on today's visits; tap **Log a visit** to enter a shop, choose an outcome, and optionally leave a note. Visits remain on the device after restarting the app.
 
+## Project structure
+
+- `lib/screens/` contains the visits list and visit form screens.
+- `lib/widgets/` contains the visit card, sync summary, empty state, and form label.
+- `lib/models/` contains the visit model and outcome types.
+- `lib/data/` contains the local visit store; `lib/repositories/` coordinates saving and sync.
+- `lib/services/` contains the sync endpoint interface, fake endpoint, and sync error.
+- `lib/utils/` contains date and form helpers.
+
 ## Sync behavior
 
 Each visit starts as **Waiting to sync**. `FakeSyncEndpoint` is a local stand-in for a server: it fails the first request for each visit and accepts the next one. The visit stays saved and shows a **Retry** action after a failure; retrying marks it synced. No network service or credentials are needed. The repository, endpoint, and storage are separated so a real API can replace the stub.
